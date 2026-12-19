@@ -102,7 +102,9 @@ class AccountTest(P2k16TestCase):
         
         with session.begin(subtransactions=True):
             adminable_circles = account_management.get_circles_with_admin_access(admin.id)
-            self.assertSetEqual({c.name for c in adminable_circles}, {"c-admin"})
+            # Admin is a member of c_admin (SELF_ADMIN) and c_admin is the admin circle for c (ADMIN_CIRCLE)
+            # So both circles should be returned
+            self.assertSetEqual({c.name for c in adminable_circles}, {"c-admin", "c"})
 
         session.refresh(c_admin)
         assert len(c_admin.members) == 2

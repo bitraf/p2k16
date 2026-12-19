@@ -7,7 +7,6 @@ DROP DATABASE IF EXISTS "p2k16";
 DROP USER IF EXISTS "p2k16-admin";
 DROP USER IF EXISTS "p2k16-flyway";
 DROP USER IF EXISTS "p2k16-web";
-DROP USER IF EXISTS "p2k16-wiki";
 DROP USER IF EXISTS "p2k16";
 
 -- This section matches what Bitraf infrastructure's Ansible script does.
@@ -22,9 +21,6 @@ CREATE USER "p2k16-flyway"
 
 CREATE USER "p2k16-web"
   ENCRYPTED PASSWORD 'p2k16-web';
-
-CREATE USER "p2k16-wiki"
-  ENCRYPTED PASSWORD 'p2k16-wiki';
 
 CREATE DATABASE p2k16 OWNER p2k16;
 

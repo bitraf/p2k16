@@ -14,9 +14,9 @@ class P2k16TestCase(TestCase):
         self.app = make_app()
 
 
-        door.doors["test-door-1"] = door.MqttDoor("test-door-1", 1, {"door"}, "test-door-1/open")
-        door.doors["test-door-2"] = door.MqttDoor("test-door-2", 1, {"bv9-chemist"}, "test-door-2/open")
-        door.doors["test-door-3"] = door.MqttDoor("test-door-3", 1, {"other-circle"}, "test-door-3/open")
+        door.doors["test-door-1"] = door.MqttDoor("test-door-1", 1, {"door"}, "test-door-1/open", None)
+        door.doors["test-door-2"] = door.MqttDoor("test-door-2", 1, {"bv9-chemist"}, "test-door-2/open", None)
+        door.doors["test-door-3"] = door.MqttDoor("test-door-3", 1, {"other-circle"}, "test-door-3/open", None)
 
         self.app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite://"
 
